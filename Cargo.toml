@@ -16,14 +16,14 @@ rust-version = "1.89"
 fs-types = { git = "https://github.com/FreeSynergy-Net/fs-types", rev = "cf1b18d76ea6271cc54f5c0bb6f0520806df27cb", version = "0.0.8" }
 fs-objects = { git = "https://github.com/FreeSynergy-Net/fs-objects", rev = "c566bf1d0376d8e10f59ca11cf8789dc46a07e03", features = ["v5"], version = "0.0.11" }
 fs-settings = { git = "https://github.com/FreeSynergy-Net/fs-components", rev = "ca9e0b20cf2dcd766ac46636017f836394ef678b", version = "0.1.0" }
-fs-settings-rpc = { git = "https://github.com/FreeSynergy-Net/fs-rpc", rev = "92168675fe3a945fe2e37a4ef6aeb3e3084f8f96", version = "0.1.4" }
-fs-rpc = { git = "https://github.com/FreeSynergy-Net/fs-rpc", rev = "92168675fe3a945fe2e37a4ef6aeb3e3084f8f96", version = "0.1.4" }
+fs-settings-rpc = { git = "https://github.com/FreeSynergy-Net/fs-rpc", rev = "6a7964faa66f8c79678f3bc2a5c969106fb33d7b", version = "0.1.4" }
+fs-rpc = { git = "https://github.com/FreeSynergy-Net/fs-rpc", rev = "6a7964faa66f8c79678f3bc2a5c969106fb33d7b", version = "0.1.4" }
 # Same source as the `conformance` feature of fs-settings (B1) pins; the pins must stay equal (one source per library, ADR 0092).
 fs-conformance = { git = "https://github.com/FreeSynergy-Net/fs-types", rev = "cf1b18d76ea6271cc54f5c0bb6f0520806df27cb", version = "0.0.8" }
 # The owner ("me") of the module person and the contract types of the form source: one source per library, the stand fs-rpc pins.
-fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-interfaces", rev = "360cbd94bf4ec4d768e63d555346e86b566bc41d", version = "0.3.0" }
-fs-module = { git = "https://github.com/FreeSynergy-Net/fs-interfaces", rev = "360cbd94bf4ec4d768e63d555346e86b566bc41d", version = "0.3.0" }
-fs-person-service = { git = "https://github.com/FreeSynergy-Net/fs-modules-person", rev = "7d251427395255706f9bcf477b4b75c82a012b16", version = "0.0.3", features = ["client"] }
+fs-interfaces = { git = "https://github.com/FreeSynergy-Net/fs-interfaces", rev = "f75c6e38ba0ae4e0877c20acded0c87c4d766c0b", version = "0.3.0" }
+fs-module = { git = "https://github.com/FreeSynergy-Net/fs-interfaces", rev = "f75c6e38ba0ae4e0877c20acded0c87c4d766c0b", version = "0.3.0" }
+fs-person-service = { git = "https://github.com/FreeSynergy-Net/fs-modules-person", rev = "a4a1db0eff2208528df5bfdd0318f757ee5ba4c9", version = "0.0.3", features = ["client"] }
 capnp = "0.27"
 tokio = { version = "1", features = ["rt", "macros", "time"] }
 serde = { version = "1", features = ["derive"] }

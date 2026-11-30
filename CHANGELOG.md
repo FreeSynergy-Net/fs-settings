@@ -4,6 +4,9 @@ Version = tag; all crates of the workspace carry the same version.
 
 ## Unreleased
 
+- Pin wave 22 (pins and lock, CI reference; no code, no version change; worker C3): `fs-interfaces`/`fs-module` `rev f75c6e38` (`Param.label`, `DeclaredCommand.question`, appended only), `fs-rpc`/`fs-settings-rpc` (and `fs-trusted-path`) `rev 6a7964fa`, `fs-person-service` `fs-modules-person` main `rev a4a1db0e`; `fs-release` workflow reference `704cdb32`. One stand per fs crate (`cargo tree -d`). Written with AI help (Claude Sonnet 5.5, worker).
+- Auf Deutsch: Pin-Welle 22 (Pins, Lock, CI-Verweis; kein Code, keine Versionsänderung; worker C3): `fs-interfaces`/`fs-module` `rev f75c6e38` (neu `Param.label`, `DeclaredCommand.question`, nur angehängt), `fs-rpc`/`fs-settings-rpc` (und `fs-trusted-path`) `rev 6a7964fa`, `fs-person-service` auf `fs-modules-person` main `rev a4a1db0e`; `fs-release`-Verweis der Workflows auf `704cdb32`. Je fs-Crate ein Stand (`cargo tree -d`). Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).
+
 - Pin wave 21 (pins and lock, no version change; worker C3): `fs-types` `rev cf1b18d7` (0.0.8), `fs-interfaces` `rev 360cbd94`, `fs-objects` `rev c566bf1d`, `fs-jscalendar` `rev c29609b1`, `fs-components` crates `rev ca9e0b20`, `fs-rpc` `rev 92168675`, CI pin fs-release `7659dcc1`. `cargo tree -d` shows no fs-* twice. Written by a worker with the help of Claude (Anthropic).
 - Auf Deutsch: Pin-Welle 21 (Pins und Lock, keine Versionsänderung; worker C3): `fs-types` `rev cf1b18d7` (0.0.8), `fs-interfaces` `rev 360cbd94`, `fs-objects` `rev c566bf1d`, `fs-jscalendar` `rev c29609b1`, `fs-components`-Crates `rev ca9e0b20`, `fs-rpc` `rev 92168675`, CI-Pin fs-release `7659dcc1`. `cargo tree -d` zeigt kein fs-* doppelt. Geschrieben von einem worker mit Hilfe von Claude (Anthropic).
 
