@@ -22,6 +22,7 @@ fn param(name: &str, required: bool) -> Param {
     Param {
         name: name.into(),
         required,
+        ..Default::default()
     }
 }
 
@@ -64,6 +65,7 @@ impl FormSourceFixture for Fixture {
             key: key.into(),
             kind: CommandKind::Record,
             params,
+            ..Default::default()
         };
         vec![
             command("value.set", set),
