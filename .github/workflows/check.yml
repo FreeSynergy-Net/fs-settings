@@ -14,3 +14,19 @@ concurrency:
 jobs:
   check:
     uses: FreeSynergy-Net/fs-tool-release/.github/workflows/check.yml@2a63db92f5f04c45a3e512978aa65ad78ad143f0
+
+  # THROW-AWAY probe (fs-tool-release workflow-pflege, step aufrufer-probe): the unlanded gates with the new gate `doors`. Never merge this branch.
+  probe-doors:
+    runs-on: ubuntu-24.04
+    env:
+      CARGO_INCREMENTAL: "0"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: FreeSynergy-Net/fs-tool-release/actions/setup-rust@9f0ec3b93d4dda6a87afd86ca2b396876869a927
+        with:
+          toolchain: pinned
+          components: rustfmt,clippy
+      - uses: FreeSynergy-Net/fs-tool-release/actions/gates@9f0ec3b93d4dda6a87afd86ca2b396876869a927
