@@ -1,0 +1,190 @@
+# The settings of every owner: a fill of the shower template (many = the settings, one = the chosen one with its fields). Read only:
+# changing waits for the write stage of the settings module. Data only. 08.12.2026, AI help (Claude Sonnet 5.5).
+schema = 4
+kind = "fill"
+uses = "shower@>=1.0, <2.0"
+id = "settings"
+extends = "net.freesynergy.Settings"
+
+[param]
+title = "settings-title"
+contract = "settings@>=0.1, <0.2"
+type = "Setting"
+many-block = "table"
+one-block = "field-groups"
+one-scope = "{selected-list}"
+
+[[op]]
+op = "set"
+kind = "block"
+elem = "block:objects/empty"
+field = "title-key"
+value = "settings-empty-title"
+
+[[message]]
+elem = "message:settings-title/de"
+key = "settings-title"
+lang = "de"
+text = "FreeSynergy Einstellungen"
+
+[[message]]
+elem = "message:settings-title/en"
+key = "settings-title"
+lang = "en"
+text = "FreeSynergy settings"
+
+[[message]]
+elem = "message:settings-empty-title/de"
+key = "settings-empty-title"
+lang = "de"
+text = "Noch keine Einstellungen"
+
+[[message]]
+elem = "message:settings-empty-title/en"
+key = "settings-empty-title"
+lang = "en"
+text = "No settings yet"
+
+[[message]]
+elem = "message:setting-group-ai/de"
+key = "setting-group-ai"
+lang = "de"
+text = "KI"
+
+[[message]]
+elem = "message:setting-group-ai/en"
+key = "setting-group-ai"
+lang = "en"
+text = "AI"
+
+[[message]]
+elem = "message:setting-group-look/de"
+key = "setting-group-look"
+lang = "de"
+text = "Aussehen"
+
+[[message]]
+elem = "message:setting-group-look/en"
+key = "setting-group-look"
+lang = "en"
+text = "Look"
+
+[[message]]
+elem = "message:setting-group-open/de"
+key = "setting-group-open"
+lang = "de"
+text = "Öffnen"
+
+[[message]]
+elem = "message:setting-group-open/en"
+key = "setting-group-open"
+lang = "en"
+text = "Opening"
+
+[[message]]
+elem = "message:setting-group-system/de"
+key = "setting-group-system"
+lang = "de"
+text = "System"
+
+[[message]]
+elem = "message:setting-group-system/en"
+key = "setting-group-system"
+lang = "en"
+text = "System"
+
+[[message]]
+elem = "message:channel-label/de"
+key = "channel-label"
+lang = "de"
+text = "Einstellung"
+
+[[message]]
+elem = "message:channel-label/en"
+key = "channel-label"
+lang = "en"
+text = "Setting"
+
+[[message]]
+elem = "message:field-group/de"
+key = "field-group"
+lang = "de"
+text = "Gruppe"
+
+[[message]]
+elem = "message:field-group/en"
+key = "field-group"
+lang = "en"
+text = "Group"
+
+[[message]]
+elem = "message:field-key/de"
+key = "field-key"
+lang = "de"
+text = "Schlüssel"
+
+[[message]]
+elem = "message:field-key/en"
+key = "field-key"
+lang = "en"
+text = "Key"
+
+[[message]]
+elem = "message:field-default/de"
+key = "field-default"
+lang = "de"
+text = "Vorgabe"
+
+[[message]]
+elem = "message:field-default/en"
+key = "field-default"
+lang = "en"
+text = "Default"
+
+[[message]]
+elem = "message:field-state/de"
+key = "field-state"
+lang = "de"
+text = "Stand"
+
+[[message]]
+elem = "message:field-state/en"
+key = "field-state"
+lang = "en"
+text = "State"
+
+[[message]]
+elem = "message:setting-state-readonly/de"
+key = "setting-state-readonly"
+lang = "de"
+text = "noch nicht änderbar"
+
+[[message]]
+elem = "message:setting-state-readonly/en"
+key = "setting-state-readonly"
+lang = "en"
+text = "not changeable yet"
+
+[[message]]
+elem = "message:setting-yes/de"
+key = "setting-yes"
+lang = "de"
+text = "ja"
+
+[[message]]
+elem = "message:setting-yes/en"
+key = "setting-yes"
+lang = "en"
+text = "yes"
+
+[[message]]
+elem = "message:setting-no/de"
+key = "setting-no"
+lang = "de"
+text = "nein"
+
+[[message]]
+elem = "message:setting-no/en"
+key = "setting-no"
+lang = "en"
+text = "no"

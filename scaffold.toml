@@ -1,0 +1,38 @@
+# Blueprint of the settings program (schema 2): data only. The modules own every record and command; the frontends are forms
+# descriptions in forms/. The Rust crates beside it are the old program: they stay until this description replaces them and do not grow.
+schema = 2
+
+[program]
+name = "settings"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "settings"
+categories = ["Settings", "System"]
+summary = { en = "See the settings of FreeSynergy", de = "Die Einstellungen von FreeSynergy sehen" }
+description = { en = "Every setting that is declared on this computer, in groups, with its default value.", de = "Jede Einstellung, die auf diesem Rechner angemeldet ist, in Gruppen, mit ihrer Vorgabe." }
+"fs:link" = "*=linked,process"
+
+[contract]
+version = "0.1"
+id = "0xd30f5b8a1c94e627"
+provides = [{ contract = "settings.window", version = "0.1" }]
+
+# person says who "me" is (a change of a setting is for a person only).
+[[module]]
+name = "person"
+kind = "standard"
+version = "0.4.0"
+
+[[module]]
+name = "settings"
+kind = "standard"
+version = "0.1.0"
+
+[[type]]
+name = "Setting"
+module = "settings"
+
+[[frontend]]
+standard = "settings"
+layout = "forms/settings.fill.toml"
+covers = "all"
