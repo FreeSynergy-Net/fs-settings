@@ -10,7 +10,7 @@ capability = "settings"
 categories = ["Settings", "System"]
 icon = "preferences-system"
 "fs:link" = "*=linked,process"
-starter_min = "0.0.18"
+starter_min = "0.0.19"
 summary = { en = "Settings of FreeSynergy", de = "Einstellungen von FreeSynergy" }
 description = { en = "See the settings declared on this computer and change those that have a list of choices, for example the style.", de = "Die auf diesem Rechner angemeldeten Einstellungen sehen und die mit einer Auswahlliste ändern, zum Beispiel den Stil." }
 
