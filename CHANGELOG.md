@@ -1,8 +1,26 @@
 # Changelog
 
-Version = tag; all crates of the workspace carry the same version.
+Version = tag.
 
-## Unreleased
+## 0.0.1
+
+First release of the settings program as a package of data (written with AI help, Claude Sonnet 5.5). One page shows the settings declared on this computer; settings with a list of choices (for example the style) can be changed and reset, for all programs. Needs `fs-starter` 0.0.18 and `fs-module-settings` 0.7.0 or newer.
+
+Limits, as they are:
+
+- Only settings with a list of choices can be changed. Free text, numbers, yes/no and the language cannot be changed here yet.
+- A program that is already open may need a restart before a new style applies.
+- The choice of the frontend is stored, but `fs-starter` 0.0.18 does not read it yet.
+- A program's own value beats the global one; this page cannot show or remove per-program values yet.
+- An administrator's lock does not stop a change made here yet.
+- The module's door accepts global changes from any connection of the same operating system user until a later release.
+- Settings of programs and modules appear with their technical label.
+
+The Rust code of the earlier, never released program is gone from `main`; it is kept on the branch `archive/legacy-rust-2026-12` (commit `871c4d21`) and replaced by `fs-module-setting`.
+
+Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): erste Version des Einstellungs-Programms als reines Datenpaket. Eine Seite zeigt die angemeldeten Einstellungen; die mit Auswahlliste (zum Beispiel der Stil) lassen sich für alle Programme ändern und zurücksetzen. Grenzen: Freier Text, Zahlen, Ja/Nein und die Sprache sind noch nicht änderbar; ein neuer Stil braucht eventuell einen Neustart; die Frontend-Wahl wird noch nicht gelesen; ein eigener Wert eines Programms gilt vor dem globalen und ist hier nicht sichtbar; eine Sperre der Verwaltung hält eine Änderung noch nicht auf; das module nimmt bis zu einer späteren Version globale Änderungen von jeder Verbindung desselben Betriebssystem-Benutzers an; Einstellungen von Programmen und modules haben noch ihren technischen Namen. Der Rust-Code des früheren, nie veröffentlichten Programms liegt auf dem Branch `archive/legacy-rust-2026-12`.
+
+## History of the old Rust program (never released)
 
 - Pin wave 23 (pins and lock only, no code, no version change; worker C1): `fs-settings` (crate of `fs-components`) `rev 1e20720c` (was `ca9e0b20`), `fs-rpc`/`fs-settings-rpc` (and `fs-trusted-path`) `rev ec5a384d` (was `6a7964fa`), `fs-person-service` `fs-modules-person` `rev 15d081c7` (was `a4a1db0e`); all on branches `unreviewed/pin-w23`. `cargo tree -d --locked`: no fs crate twice; the `fields` dateTime change (two inputs) touches no Rust code here. Written with AI help (Claude Sonnet 5.5, worker).
 - Auf Deutsch: Pin-Welle 23 (nur Pins und Lock, kein Code, keine Versionsänderung; worker C1): `fs-settings` (Crate von `fs-components`) `rev 1e20720c` (war `ca9e0b20`), `fs-rpc`/`fs-settings-rpc` (und `fs-trusted-path`) `rev ec5a384d` (war `6a7964fa`), `fs-person-service` `fs-modules-person` `rev 15d081c7` (war `a4a1db0e`); alle auf Zweigen `unreviewed/pin-w23`. `cargo tree -d --locked`: kein fs-Crate doppelt; die Änderung an `fields` dateTime (zwei Eingaben) berührt hier keinen Rust-Code. Mit KI-Hilfe geschrieben (Claude Sonnet 5.5, worker).

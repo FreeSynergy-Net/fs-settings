@@ -1,0 +1,381 @@
+# The page of the settings program: the settings of every owner as a table, read from and changed through the settings module
+# (contract `settings`, form rows@1.0.0). Activate a row: `value.set` (a closed choice of the module's list). Row menu: `value.reset`.
+# Whose settings are shown and whether they may be changed is decided by the host (fs-starter), never by this file.
+# Same page as `forms/settings/S-F1-liste.toml` of fs-forms v0.5.0 (a fill cannot add row actions yet; card in README), plus the
+# names of the framework's settings. Data only. 09.12.2026, written with AI help (Claude Sonnet 5.5).
+schema = 4
+kind = "frontend"
+id = "settings"
+extends = "net.freesynergy.Settings"
+exec = "fs-forms-run"
+title = "settings-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "settings@>=0.1, <0.2"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "settings@>=0.1, <0.2"
+type = "Setting"
+scope = "all"
+
+[[menu]]
+elem = "menu:0"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:9"
+kind = "standard-help"
+
+[[page]]
+elem = "page:settings"
+page = "settings"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:settings/main"
+at = "main"
+block = "table"
+source = 1
+
+[[page.place]]
+elem = "block:settings/empty"
+at = "empty"
+block = "empty-state"
+title = "settings-empty-title"
+text = "settings-empty-text"
+
+[[action]]
+elem = "action:set"
+at = "block:settings/main"
+trigger = "activate"
+source = 1
+command = "value.set"
+
+[[action]]
+elem = "action:reset"
+at = "block:settings/main"
+trigger = "menu"
+source = 1
+command = "value.reset"
+confirm = "confirm"
+
+[[view]]
+elem = "view:settings"
+view = "settings"
+
+[sample]
+seed = 13
+anchor = { month = "2026-12", zone = "Europe/Berlin" }
+
+[[sample.set]]
+source = 1
+form = "rows@^1.0.0"
+type = "Setting"
+count = 8
+distinct = { columns = 3, state = 1 }
+empty = { state = 2 }
+
+[[message]]
+elem = "message:settings-title/de"
+key = "settings-title"
+lang = "de"
+text = "FreeSynergy Einstellungen"
+
+[[message]]
+elem = "message:settings-title/en"
+key = "settings-title"
+lang = "en"
+text = "FreeSynergy Settings"
+
+[[message]]
+elem = "message:settings-empty-title/de"
+key = "settings-empty-title"
+lang = "de"
+text = "Noch keine Einstellungen"
+
+[[message]]
+elem = "message:settings-empty-title/en"
+key = "settings-empty-title"
+lang = "en"
+text = "No settings yet"
+
+[[message]]
+elem = "message:settings-empty-text/de"
+key = "settings-empty-text"
+lang = "de"
+text = "Kein Paket hat Einstellungen angemeldet."
+
+[[message]]
+elem = "message:settings-empty-text/en"
+key = "settings-empty-text"
+lang = "en"
+text = "No package has declared settings."
+
+[[message]]
+elem = "message:setting-group-ai/de"
+key = "setting-group-ai"
+lang = "de"
+text = "KI"
+
+[[message]]
+elem = "message:setting-group-ai/en"
+key = "setting-group-ai"
+lang = "en"
+text = "AI"
+
+[[message]]
+elem = "message:setting-group-look/de"
+key = "setting-group-look"
+lang = "de"
+text = "Aussehen"
+
+[[message]]
+elem = "message:setting-group-look/en"
+key = "setting-group-look"
+lang = "en"
+text = "Look"
+
+[[message]]
+elem = "message:setting-group-open/de"
+key = "setting-group-open"
+lang = "de"
+text = "Öffnen"
+
+[[message]]
+elem = "message:setting-group-open/en"
+key = "setting-group-open"
+lang = "en"
+text = "Opening"
+
+[[message]]
+elem = "message:setting-group-system/de"
+key = "setting-group-system"
+lang = "de"
+text = "System"
+
+[[message]]
+elem = "message:setting-group-system/en"
+key = "setting-group-system"
+lang = "en"
+text = "System"
+
+[[message]]
+elem = "message:field-group/de"
+key = "field-group"
+lang = "de"
+text = "Gruppe"
+
+[[message]]
+elem = "message:field-group/en"
+key = "field-group"
+lang = "en"
+text = "Group"
+
+[[message]]
+elem = "message:field-key/de"
+key = "field-key"
+lang = "de"
+text = "Schlüssel"
+
+[[message]]
+elem = "message:field-key/en"
+key = "field-key"
+lang = "en"
+text = "Key"
+
+[[message]]
+elem = "message:field-state/de"
+key = "field-state"
+lang = "de"
+text = "Stand"
+
+[[message]]
+elem = "message:field-state/en"
+key = "field-state"
+lang = "en"
+text = "State"
+
+[[message]]
+elem = "message:channel-label/de"
+key = "channel-label"
+lang = "de"
+text = "Einstellung"
+
+[[message]]
+elem = "message:channel-label/en"
+key = "channel-label"
+lang = "en"
+text = "Setting"
+
+[[message]]
+elem = "message:value-set/de"
+key = "value-set"
+lang = "de"
+text = "Ändern"
+
+[[message]]
+elem = "message:value-set/en"
+key = "value-set"
+lang = "en"
+text = "Change"
+
+[[message]]
+elem = "message:value-reset/de"
+key = "value-reset"
+lang = "de"
+text = "Zurücksetzen: auf die Vorgabe für alle Programme"
+
+[[message]]
+elem = "message:value-reset/en"
+key = "value-reset"
+lang = "en"
+text = "Reset: back to the default for all programs"
+
+[[message]]
+elem = "message:setting-reason-settings-locked/de"
+key = "setting-reason-settings-locked"
+lang = "de"
+text = "gesperrt"
+
+[[message]]
+elem = "message:setting-reason-settings-locked/en"
+key = "setting-reason-settings-locked"
+lang = "en"
+text = "locked"
+
+[[message]]
+elem = "message:setting-reason-settings-global-only/de"
+key = "setting-reason-settings-global-only"
+lang = "de"
+text = "gilt für alle Programme: in FreeSynergy Einstellungen öffnen"
+
+[[message]]
+elem = "message:setting-reason-settings-global-only/en"
+key = "setting-reason-settings-global-only"
+lang = "en"
+text = "the same for all programs: open it in FreeSynergy Settings"
+
+[[message]]
+elem = "message:setting-reason-settings-no-right/de"
+key = "setting-reason-settings-no-right"
+lang = "de"
+text = "keine Berechtigung"
+
+[[message]]
+elem = "message:setting-reason-settings-no-right/en"
+key = "setting-reason-settings-no-right"
+lang = "en"
+text = "no right to change it"
+
+[[message]]
+elem = "message:setting-reason-owner-not-known-yet/de"
+key = "setting-reason-owner-not-known-yet"
+lang = "de"
+text = "Besitzer noch nicht bekannt"
+
+[[message]]
+elem = "message:setting-reason-owner-not-known-yet/en"
+key = "setting-reason-owner-not-known-yet"
+lang = "en"
+text = "owner not known yet"
+
+[[message]]
+elem = "message:setting-reason-in-settings/de"
+key = "setting-reason-in-settings"
+lang = "de"
+text = "in FreeSynergy Einstellungen änderbar"
+
+[[message]]
+elem = "message:setting-reason-in-settings/en"
+key = "setting-reason-in-settings"
+lang = "en"
+text = "change it in FreeSynergy Settings"
+
+[[message]]
+elem = "message:field-value/de"
+key = "field-value"
+lang = "de"
+text = "Wert"
+
+[[message]]
+elem = "message:field-value/en"
+key = "field-value"
+lang = "en"
+text = "Value"
+
+[[message]]
+elem = "message:setting-group-language/de"
+key = "setting-group-language"
+lang = "de"
+text = "Sprache"
+
+[[message]]
+elem = "message:setting-group-language/en"
+key = "setting-group-language"
+lang = "en"
+text = "Language"
+
+[[message]]
+elem = "message:setting-label-fs-look-style/de"
+key = "setting-label-fs-look-style"
+lang = "de"
+text = "Stil (Theme)"
+
+[[message]]
+elem = "message:setting-label-fs-look-style/en"
+key = "setting-label-fs-look-style"
+lang = "en"
+text = "Style (theme)"
+
+[[message]]
+elem = "message:setting-label-fs-shell-frontend/de"
+key = "setting-label-fs-shell-frontend"
+lang = "de"
+text = "Frontend"
+
+[[message]]
+elem = "message:setting-label-fs-shell-frontend/en"
+key = "setting-label-fs-shell-frontend"
+lang = "en"
+text = "Frontend"
+
+[[message]]
+elem = "message:setting-label-fs-shell-language/de"
+key = "setting-label-fs-shell-language"
+lang = "de"
+text = "Sprache"
+
+[[message]]
+elem = "message:setting-label-fs-shell-language/en"
+key = "setting-label-fs-shell-language"
+lang = "en"
+text = "Language"
+
+[[message]]
+elem = "message:setting-label-fs-shell-refresh-ms/de"
+key = "setting-label-fs-shell-refresh-ms"
+lang = "de"
+text = "Abfrage-Abstand (Millisekunden)"
+
+[[message]]
+elem = "message:setting-label-fs-shell-refresh-ms/en"
+key = "setting-label-fs-shell-refresh-ms"
+lang = "en"
+text = "Refresh interval (milliseconds)"
+
+[[message]]
+elem = "message:setting-label-fs-shell-week-start/de"
+key = "setting-label-fs-shell-week-start"
+lang = "de"
+text = "Erster Tag der Woche"
+
+[[message]]
+elem = "message:setting-label-fs-shell-week-start/en"
+key = "setting-label-fs-shell-week-start"
+lang = "en"
+text = "First day of the week"

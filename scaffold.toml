@@ -1,0 +1,39 @@
+# Blueprint of fs-settings (schema 2): a data-only package. The module settings (repo fs-module-setting) owns every setting, its
+# rules and its two commands; the page is a forms description in forms/. 09.12.2026, written with AI help (Claude Sonnet 5.5).
+schema = 2
+
+[program]
+name = "settings"
+version = "0.0.1"
+skeleton = "0.1.0"
+capability = "settings"
+categories = ["Settings", "System"]
+icon = "preferences-system"
+"fs:link" = "*=linked,process"
+starter_min = "0.0.18"
+summary = { en = "Settings of FreeSynergy", de = "Einstellungen von FreeSynergy" }
+description = { en = "See the settings declared on this computer and change those that have a list of choices, for example the style.", de = "Die auf diesem Rechner angemeldeten Einstellungen sehen und die mit einer Auswahlliste ändern, zum Beispiel den Stil." }
+
+[contract]
+version = "0.1"
+id = "0xd30f5b8a1c94e627"
+provides = []
+
+[ci]
+release = "d4eb70c626d126e06057d2fd66dd697a3b1e840e"
+
+# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.7.0 is the first release that serves the form.
+[[module]]
+name = "settings"
+kind = "standard"
+version = "0.7.0"
+
+[[type]]
+name = "Setting"
+module = "settings"
+
+[[frontend]]
+standard = "settings"
+layout = "forms/settings.toml"
+covers = "all"
+recommended = true

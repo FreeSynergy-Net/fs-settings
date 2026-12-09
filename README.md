@@ -1,34 +1,53 @@
 # FreeSynergy Settings
 
-**All settings of a person in one place, and in one database that one process owns.**
+**The settings program: one page that shows the settings declared on this computer and changes the ones that have a list of choices.**
 
-`fs-settings serve` owns the settings database of a person (and, started with `--instance`, the defaults and locks of an instance). Every program reaches it through the contract `settings` (Cap'n Proto, draft) and never opens the file itself. If the file is broken or newer than the program, the service says so openly (`store-broken`, `store-newer`) and serves the built-in defaults; the file is never touched, never deleted. Only the person's own `fs-settings repair` moves it aside.
+This repository holds no code, only data: the blueprint (`scaffold.toml`), the page (`forms/settings.toml`) and its texts (German and English). The settings themselves, their rules and the database belong to the module [`fs-module-setting`](https://github.com/FreeSynergy-Net/fs-module-setting) (package `fs-module-settings`); the window is opened by `fs-starter` (0.0.18 or newer).
 
-Status: **probe.** Pinned to tags of FreeSynergy-Net (see `Cargo.toml` and `Cargo.lock`: fs-objects v0.0.10, fs-components v0.0.35, fs-rpc, fs-settings-rpc and fs-trusted-path v0.1.0, fs-types v0.0.6, fs-interfaces v0.0.35; one source per library). Verified so far at head `77c47155`: CI `check` run 45312865610 (fmt, clippy pedantic, `cargo test --workspace --locked`, rust-rules, lock) and `windows` run 45312865153 are green. The mutant run and the full check of these pins are still open (before V1). Who is calling: the service takes the actor of every request from the connection only (`fs_rpc::Caller::id`: Unix uid, Windows SID; the account name is display only); a `by` a client claims is logged (`claimed-by="..." ignored`) and never takes effect; the command line names its own user the same way, from the system, never from an argument or an environment variable. The one user the service accepts is the OS user that started it, and that user is the person (ADR 0054); a key that is not declared is still refused. `import` needs declarations: this program has none of other programs yet, so an import REFUSES every value (`import-conflict{cause=not-declared}`, exit 1) and writes nothing; it runs in one database transaction. Transition until the contract 0.3 (a second cascade): `export` and `import` work on the database file and refuse (`store-busy`) while a service holds it, and `import --instance` names its own user from the system (`export` reads and needs none); with 0.3 they run through the service, `by` leaves the contract, and no own lookup is planned except possibly for `repair` (the emergency path, which has none today). Windows: the Windows code (SID of the process token) is linted and compiled by the Windows CI only, not run by the author. Written with the help of Claude (Anthropic); every line is reviewed by a person before release.
+Status: **not released yet.**
 
-## Where the database lives
+## What the page does
 
-| Who | Linux | Windows |
-|---|---|---|
-| Person | `$XDG_DATA_HOME/freesynergy/settings/settings.db` (else `$HOME/.local/share/...`) | `%LOCALAPPDATA%\FreeSynergy\settings\settings.db` |
-| Instance (`--instance`) | `/var/lib/freesynergy/instance/settings.db` | `%ProgramData%\FreeSynergy\instance\settings.db` |
+A table of settings: name, group, key, value and, where a row cannot be changed, why. Activate a row to choose a new value from the module's list (for example the style). The row menu resets a setting to the default. Changes apply to all programs.
 
-Changed only by a start word: `--data DIR` (`DIR/settings.db`) or `--settings FILE`.
+## Limits of the first release
 
-## Words
+- Only settings with a list of choices can be changed. Free text, numbers, yes/no and the language cannot be changed here yet.
+- A program that is already open may need a restart before a new style applies.
+- The choice of the frontend is stored, but `fs-starter` 0.0.18 does not read it yet.
+- A program's own value beats the global one. This page cannot show or remove such per-program values yet.
+- An administrator's lock does not stop a change made here yet (the person's service runs without the instance layer).
+- Only this installed program is allowed to change settings by `fs-starter`, but the module itself still accepts global changes from any connection of the same operating system user, until a later release. This is no protection wall.
+- Settings that programs and modules declare appear with their technical label, not yet with a readable name.
+- Linux packages only.
 
-```text
-fs-settings --version | --help
-fs-settings serve [--instance] [--data DIR | --settings FILE] [--socket PATH]
-fs-settings instance show | set KEY VALUE | clear KEY | lock KEY VALUE --reason TEXT | unlock KEY --reason TEXT | log [--after ID] [--size N]   (the actor is the OS user, never a word)
-fs-settings export --format toml|json --out FILE [--program P] [--device] [--instance]
-fs-settings import FILE [--dry-run] [--legacy] [--device] [--instance]
-fs-settings repair [--data DIR | --settings FILE]
-```
+## The old Rust program
 
-Exit codes: 0 done (also `same`: nothing changed), 1 failed (printed as `setting-error-<code> key=value ...`, no sentence), 2 wrong words.
-TOML and JSON are for exchange only (export, import, round trip); the store is the database. Programs get the start word `--settings-socket PATH`.
+Until December 2026 this repository was a Rust program (service and command line). It was never released. Its last state is kept unchanged on the branch [`archive/legacy-rust-2026-12`](https://github.com/FreeSynergy-Net/fs-settings/tree/archive/legacy-rust-2026-12) (commit `871c4d21`); it is replaced by `fs-module-setting`. Old descriptions and test notes are in `docs/legacy/`.
 
-## For developers
+What the old program could and neither the module nor this page can yet:
 
-Crates: `fs-settings-server` (library: `DbSettingsStore`, paths, repair, exchange, legacy import, the words), `fs-settings-bin` (the command `fs-settings`). The port (`SettingsStore`, `InstanceStore`) is `fs-settings` of fs-components, the rows are `fs-objects` `v5::setting`, the wire is `fs-settings-rpc` of fs-rpc. Test notes and the mutants: `crates/fs-settings-server/tests/MUTANTS.md`. Licence: MIT OR Apache-2.0.
+- the administrator words `instance show | set | clear | lock | unlock | log`, and the example script that used them
+- export and import of settings as TOML or JSON
+- the word `repair` for a broken database (the module has the code, but no command)
+- the one-time import of the old language files and of the frontend choice of fs-tasks
+
+## Open
+
+- The page is the same as `forms/settings/S-F1-liste.toml` of fs-forms (plus names for the framework's settings): a template there would let this file be a short fill.
+
+## About the AI help
+
+This repository is written with the help of Claude (Anthropic), an AI. The commits say so (`Co-Authored-By`).
+
+Licence: MIT OR Apache-2.0.
+
+## Auf Deutsch
+
+**Das Einstellungs-Programm: eine Seite, die die auf diesem Rechner angemeldeten Einstellungen zeigt und die mit einer Auswahlliste ändert.** Hier liegt kein Code, nur Daten. Die Einstellungen gehören dem module `fs-module-setting`, das Fenster öffnet `fs-starter` (ab 0.0.18). Stand: **noch nicht veröffentlicht.**
+
+Grenzen der ersten Version: Ändern lassen sich nur Einstellungen mit Auswahlliste (freier Text, Zahlen, Ja/Nein und die Sprache noch nicht). Ein offenes Programm braucht für einen neuen Stil eventuell einen Neustart. Die Frontend-Wahl wird gespeichert, aber noch nicht gelesen. Ein eigener Wert eines Programms gilt vor dem globalen und ist hier noch nicht sichtbar. Eine Sperre der Verwaltung hält eine Änderung hier noch nicht auf. `fs-starter` erlaubt das Ändern nur diesem Programm, das module selbst nimmt aber bis zu einer späteren Version globale Änderungen von jeder Verbindung desselben Betriebssystem-Benutzers an; das ist keine Schutzmauer. Einstellungen von Programmen und modules haben noch ihren technischen Namen. Nur Linux-Pakete.
+
+Das alte Rust-Programm (nie veröffentlicht) liegt unverändert auf dem Branch `archive/legacy-rust-2026-12` und ist durch `fs-module-setting` ersetzt. Noch nirgends wieder da: die Verwaltungs-Wörter `instance ...`, Export und Import als TOML/JSON, das Wort `repair` und die einmalige Übernahme alter Dateien.
+
+Mit Hilfe von Claude (KI, Anthropic) geschrieben.

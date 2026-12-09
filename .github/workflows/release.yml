@@ -1,0 +1,23 @@
+# Release of the data package fs-settings on a version tag (fs-release caller, pinned): the noarch RPM `fs-settings` and its frontend package (kind data, built from scaffold.toml).
+# No binary, no Cargo package: the program is data (forms/) plus the module named in scaffold.toml.
+name: release
+on:
+  push: { tags: ["v*"] }
+permissions:
+  actions: read # the release waits for the check run of the tag
+  contents: write
+  id-token: write
+  attestations: write
+  packages: write
+jobs:
+  release:
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d4eb70c626d126e06057d2fd66dd697a3b1e840e
+    with:
+      kind: data
+      name: fs-settings
+      binaries: ""
+      macos: false
+      windows-targets: ""
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
