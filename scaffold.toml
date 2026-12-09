@@ -20,8 +20,8 @@ id = "0xd30f5b8a1c94e627"
 provides = []
 
 [ci]
-# DEV STATE: unlanded commit of fs-tool-release (unreviewed/blueprint-settings-row, catalog row `settings`); raise to the landed pin before any tag.
-release = "d94d3c17cd8c76c0327fe4a80020969e78ac5cae"
+# DEV STATE: unlanded commit of fs-tool-release (unreviewed/blueprint-settings-row-r2, catalog row `settings`); raise to the landed pin before any tag.
+release = "449b602960acdbef5152c1d6bdb399f62472d380"
 
 # The module settings (package fs-module-settings; it requires fs-module-person itself). 0.7.0 is the first release that serves the form.
 [[module]]
