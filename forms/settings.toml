@@ -13,12 +13,12 @@ style = "default"
 
 [[requires]]
 elem = "requires:1"
-contract = "settings@>=0.1, <0.2"
+contract = "settings@>=0.1.0, <0.2.0"
 
 [[source]]
 elem = "source:1"
 n = 1
-contract = "settings@>=0.1, <0.2"
+contract = "settings@>=0.1.0, <0.2.0"
 type = "Setting"
 scope = "all"
 
@@ -189,14 +189,14 @@ lang = "en"
 text = "Key"
 
 [[message]]
-elem = "message:field-state/de"
-key = "field-state"
+elem = "message:field-reason/de"
+key = "field-reason"
 lang = "de"
 text = "Stand"
 
 [[message]]
-elem = "message:field-state/en"
-key = "field-state"
+elem = "message:field-reason/en"
+key = "field-reason"
 lang = "en"
 text = "State"
 
