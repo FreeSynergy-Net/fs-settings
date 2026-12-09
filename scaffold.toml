@@ -4,7 +4,7 @@ schema = 2
 
 [program]
 name = "settings"
-version = "0.0.1"
+version = "0.0.2"
 skeleton = "0.1.0"
 capability = "settings"
 categories = ["Settings", "System"]
@@ -20,13 +20,13 @@ id = "0xd30f5b8a1c94e627"
 provides = []
 
 [ci]
-release = "b11171d4e8252ffbd38ffddbd04cc2cdf1ba182a"
+release = "e7f16313e9a2c1e3abe781e5944c3e8e353a71db"
 
-# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.7.0 is the first release that serves the form.
+# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.7.1 is the first release that reads the settings file of starter 0.0.19.
 [[module]]
 name = "settings"
 kind = "standard"
-version = "0.7.0"
+version = "0.7.1"
 
 [[type]]
 name = "Setting"

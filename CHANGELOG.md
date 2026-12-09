@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## 0.0.2
+
+Needs `fs-module-settings` 0.7.1 (written with AI help, Claude Sonnet 5.5). Module 0.7.0 cannot read the settings file of `fs-starter` 0.0.19, so the page stayed empty; 0.7.1 reads it, and a refused file no longer empties the page.
+
 ## 0.0.1
 
 First release of the settings program as a package of data (written with AI help, Claude Sonnet 5.5). One page shows the settings declared on this computer; settings with a list of choices (for example the style) can be changed and reset, for all programs. Needs `fs-starter` 0.0.19 and `fs-module-settings` 0.7.0 or newer.
