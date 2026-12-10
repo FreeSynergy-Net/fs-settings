@@ -2,9 +2,13 @@
 
 Version = tag.
 
-## Unreleased
+## 0.0.3
 
-Written with AI help (Claude Sonnet 5.5). The row `fs.look.scheme` has its label (`setting-label-fs-look-scheme`, en and de), so the page no longer shows the raw key. The words for the layers a value can come from (`setting-layer-*`) are in the page for the column "State" (needs a `fs-forms-run` that fills the state from the layer).
+Written with AI help (Claude Sonnet 5.5). The row `fs.look.scheme` has its label (`setting-label-fs-look-scheme`, en and de), so the page no longer shows the raw key. The words for the layers a value can come from (`setting-layer-*`) are in the page for the column "State" (needs a `fs-forms-run` that fills the state from the layer, as in `fs-starter` 0.0.23).
+
+Needs `fs-starter` 0.0.23 and `fs-module-settings` 0.8.0 or newer (the package `Requires:` say so; before: 0.0.19 and 0.7.1).
+
+The Windows release caller builds the MSI (`windows-targets: "x86_64"`) and the repo runs the `windows` check job again, like the other programs. The CI callers are pinned to `fs-tool-release` 02dcf9b8, which has the Windows unzip stand-in.
 
 ## 0.0.2
 
