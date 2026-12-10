@@ -10,7 +10,7 @@ capability = "settings"
 categories = ["Settings", "System"]
 icon = "preferences-system"
 "fs:link" = "*=linked,process"
-starter_min = "0.0.19"
+starter_min = "0.0.23"
 summary = { en = "Settings of FreeSynergy", de = "Einstellungen von FreeSynergy" }
 description = { en = "See the settings declared on this computer and change those that have a list of choices, for example the style.", de = "Die auf diesem Rechner angemeldeten Einstellungen sehen und die mit einer Auswahlliste ändern, zum Beispiel den Stil." }
 
@@ -22,11 +22,11 @@ provides = []
 [ci]
 release = "02dcf9b84084842279c90197f729b3df69e32025"
 
-# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.7.1 is the first release that reads the settings file of starter 0.0.19.
+# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.8.0 is the module release this page is made for (the State column; needs fs-starter 0.0.23).
 [[module]]
 name = "settings"
 kind = "standard"
-version = "0.7.1"
+version = "0.8.0"
 
 [[type]]
 name = "Setting"
