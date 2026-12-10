@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## 0.0.4
+
+Written with AI help (Claude Sonnet 5.5). Needs `fs-module-settings` 0.8.1 or newer (the package `Requires:` says so; before: 0.8.0). 0.8.1 names the layer in its rows form, so the column "State" is filled instead of empty. Tag only after `fs-module-setting` 0.8.1 is released.
+
 ## 0.0.3
 
 Written with AI help (Claude Sonnet 5.5). The row `fs.look.scheme` has its label (`setting-label-fs-look-scheme`, en and de), so the page no longer shows the raw key. The words for the layers a value can come from (`setting-layer-*`) are in the page for the column "State" (needs a `fs-forms-run` that fills the state from the layer, as in `fs-starter` 0.0.23).

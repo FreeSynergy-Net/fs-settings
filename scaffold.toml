@@ -4,7 +4,7 @@ schema = 2
 
 [program]
 name = "settings"
-version = "0.0.3"
+version = "0.0.4"
 skeleton = "0.1.0"
 capability = "settings"
 categories = ["Settings", "System"]
@@ -22,11 +22,11 @@ provides = []
 [ci]
 release = "02dcf9b84084842279c90197f729b3df69e32025"
 
-# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.8.0 is the module release this page is made for (the State column; needs fs-starter 0.0.23).
+# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.8.1 is the first module release whose rows carry the layer, so the State column is filled (needs fs-starter 0.0.23).
 [[module]]
 name = "settings"
 kind = "standard"
-version = "0.8.0"
+version = "0.8.1"
 
 [[type]]
 name = "Setting"
