@@ -379,3 +379,99 @@ elem = "message:setting-label-fs-shell-week-start/en"
 key = "setting-label-fs-shell-week-start"
 lang = "en"
 text = "First day of the week"
+
+[[message]]
+elem = "message:setting-layer-default/de"
+key = "setting-layer-default"
+lang = "de"
+text = "Vorgabe"
+
+[[message]]
+elem = "message:setting-layer-default/en"
+key = "setting-layer-default"
+lang = "en"
+text = "Default"
+
+[[message]]
+elem = "message:setting-layer-instance/de"
+key = "setting-layer-instance"
+lang = "de"
+text = "Dieser Rechner"
+
+[[message]]
+elem = "message:setting-layer-instance/en"
+key = "setting-layer-instance"
+lang = "en"
+text = "This installation"
+
+[[message]]
+elem = "message:setting-layer-system/de"
+key = "setting-layer-system"
+lang = "de"
+text = "System"
+
+[[message]]
+elem = "message:setting-layer-system/en"
+key = "setting-layer-system"
+lang = "en"
+text = "System"
+
+[[message]]
+elem = "message:setting-layer-person/de"
+key = "setting-layer-person"
+lang = "de"
+text = "Person"
+
+[[message]]
+elem = "message:setting-layer-person/en"
+key = "setting-layer-person"
+lang = "en"
+text = "Person"
+
+[[message]]
+elem = "message:setting-layer-program/de"
+key = "setting-layer-program"
+lang = "de"
+text = "Programm"
+
+[[message]]
+elem = "message:setting-layer-program/en"
+key = "setting-layer-program"
+lang = "en"
+text = "Program"
+
+[[message]]
+elem = "message:setting-layer-named-person/de"
+key = "setting-layer-named-person"
+lang = "de"
+text = "Profil der Person"
+
+[[message]]
+elem = "message:setting-layer-named-person/en"
+key = "setting-layer-named-person"
+lang = "en"
+text = "Profile of the person"
+
+[[message]]
+elem = "message:setting-layer-named-program/de"
+key = "setting-layer-named-program"
+lang = "de"
+text = "Profil des Programms"
+
+[[message]]
+elem = "message:setting-layer-named-program/en"
+key = "setting-layer-named-program"
+lang = "en"
+text = "Profile of the program"
+
+[[message]]
+elem = "message:setting-label-fs-look-scheme/de"
+key = "setting-label-fs-look-scheme"
+lang = "de"
+text = "Hell oder dunkel"
+
+[[message]]
+elem = "message:setting-label-fs-look-scheme/en"
+key = "setting-label-fs-look-scheme"
+lang = "en"
+text = "Light or dark"

@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+Written with AI help (Claude Sonnet 5.5). The row `fs.look.scheme` has its label (`setting-label-fs-look-scheme`, en and de), so the page no longer shows the raw key. The words for the layers a value can come from (`setting-layer-*`) are in the page for the column "State" (needs a `fs-forms-run` that fills the state from the layer).
+
 ## 0.0.2
 
 Needs `fs-module-settings` 0.7.1 (written with AI help, Claude Sonnet 5.5). Module 0.7.0 cannot read the settings file of `fs-starter` 0.0.19, so the page stayed empty; 0.7.1 reads it, and a refused file no longer empties the page.
