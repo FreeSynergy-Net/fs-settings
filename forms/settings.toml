@@ -475,3 +475,15 @@ elem = "message:setting-label-fs-look-scheme/en"
 key = "setting-label-fs-look-scheme"
 lang = "en"
 text = "Light or dark"
+
+[[message]]
+elem = "message:field-state/de"
+key = "field-state"
+lang = "de"
+text = "Stand"
+
+[[message]]
+elem = "message:field-state/en"
+key = "field-state"
+lang = "en"
+text = "State"
