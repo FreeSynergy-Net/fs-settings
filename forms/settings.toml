@@ -249,7 +249,7 @@ source = 4
 command = "value.reset"
 confirm = "confirm"
 
-# Frontends are packages: the module packages offers install, update and remove (a person only, never a bot).
+# Frontends are packages: the module packages offers install, update and remove (the intent is a person only, never a bot; this page does not enforce it: the door of the module packages must, see CHECKLIST.md).
 [[action]]
 elem = "action:frontends-install"
 at = "block:frontends/main"
