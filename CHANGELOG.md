@@ -6,7 +6,7 @@ Version = tag.
 
 ## 0.0.5
 
-Working version, only lightly tested, may change. Release signed with a purpose: the release workflow is pinned to `fs-tool-release` d218552d, so `packages` 0.3.0 accepts the package. Pin only, no code change in this program. Checked: not run here beyond `fs-blueprint check`; the release itself is not yet run. Written with AI help (Claude Sonnet 5.5).
+Working version, only lightly tested, may change. Release signed with a purpose: the release workflow is pinned to `fs-tool-release` d2a5b2da, so `packages` 0.3.0 accepts the package. Pin only, no code change in this program. Checked: not run here beyond `fs-blueprint check`; the release itself is not yet run. Written with AI help (Claude Sonnet 5.5).
 
 Written with AI help (Claude Sonnet 5.5). Words only, no code. The page `forms/settings.toml` gets four more views next to the settings table: Frontends (packages module, install/update/remove), Permissions (permit profiles of the settings module, empty until served), Themes (scope `fs.look`) and Sounds (scope `fs.sound`), each a table with `value.set` / `value.reset`; a view menu (Alt+1 to Alt+5) and the side strip choose between them. The sample of the settings table is now the fixed source `settings.sample`. Texts in German and English.
 
