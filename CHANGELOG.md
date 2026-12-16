@@ -2,6 +2,10 @@
 
 Version = tag.
 
+## Unreleased
+
+Written with AI help (Claude Sonnet 5.5). Words only, no code. The page `forms/settings.toml` gets four more views next to the settings table: Frontends (packages module, install/update/remove), Permissions (permit profiles of the settings module, empty until served), Themes (scope `fs.look`) and Sounds (scope `fs.sound`), each a table with `value.set` / `value.reset`; a view menu (Alt+1 to Alt+5) and the side strip choose between them. The sample of the settings table is now the fixed source `settings.sample`. Texts in German and English.
+
 ## 0.0.4
 
 Written with AI help (Claude Sonnet 5.5). Needs `fs-module-settings` 0.8.1 or newer (the package `Requires:` says so; before: 0.8.0). 0.8.1 names the layer in its rows form, so the column "State" is filled instead of empty. Tag only after `fs-module-setting` 0.8.1 is released.
