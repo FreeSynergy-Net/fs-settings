@@ -11,7 +11,7 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@02dcf9b84084842279c90197f729b3df69e32025
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d218552ddccb10c3c339e33181c8df379cd1fe86
     with:
       kind: data
       name: fs-settings
