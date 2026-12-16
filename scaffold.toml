@@ -10,7 +10,7 @@ capability = "settings"
 categories = ["Settings", "System"]
 icon = "preferences-system"
 "fs:link" = "*=linked,process"
-starter_min = "0.0.23"
+starter_min = "0.10.0"
 summary = { en = "Settings of FreeSynergy", de = "Einstellungen von FreeSynergy" }
 description = { en = "See the settings declared on this computer and change those that have a list of choices, for example the style.", de = "Die auf diesem Rechner angemeldeten Einstellungen sehen und die mit einer Auswahlliste ändern, zum Beispiel den Stil." }
 
@@ -22,7 +22,7 @@ provides = []
 [ci]
 release = "d2a5b2da4ef1407f50a69c8b9d01cd9822c24640"
 
-# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.8.1 is the first module release whose rows carry the layer, so the State column is filled (needs fs-starter 0.0.23).
+# The module settings (package fs-module-settings; it requires fs-module-person itself). 0.8.1 is the first module release whose rows carry the layer, so the State column is filled (the host: see starter_min above).
 [[module]]
 name = "settings"
 kind = "standard"

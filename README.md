@@ -2,13 +2,13 @@
 
 **The settings program: one page that shows the settings declared on this computer and changes the ones that have a list of choices.**
 
-This repository holds no code, only data: the blueprint (`scaffold.toml`), the page (`forms/settings.toml`) and its texts (German and English). The settings themselves, their rules and the database belong to the module [`fs-module-setting`](https://github.com/FreeSynergy-Net/fs-module-setting) (package `fs-module-settings`); the window is opened by `fs-starter` (0.0.18 or newer).
+This repository holds no code, only data: the blueprint (`scaffold.toml`), the page (`forms/settings.toml`) and its texts (German and English). The settings themselves, their rules and the database belong to the module [`fs-module-setting`](https://github.com/FreeSynergy-Net/fs-module-setting) (package `fs-module-settings`); the window is opened by `fs-starter` (0.10.0 or newer).
 
 Status: **not released yet.**
 
 ## What the page does
 
-A table of settings: name, group, key, value and, where a row cannot be changed, why. Activate a row to choose a new value from the module's list (for example the style). The row menu resets a setting to the default. Changes apply to all programs.
+A table of settings: name, group, key, value and, where a row cannot be changed, why. A second view, **Themes**, shows the look settings only. Activate a row to choose a new value from the module's list (for example the style). The row menu resets a setting to the default. Changes apply to all programs.
 
 ## Limits of the first release
 
@@ -20,6 +20,7 @@ A table of settings: name, group, key, value and, where a row cannot be changed,
 - Only this installed program is allowed to change settings by `fs-starter`, but the module itself still accepts global changes from any connection of the same operating system user, until a later release. This is no protection wall.
 - Settings that programs and modules declare appear with their technical label, not yet with a readable name.
 - Linux packages only.
+- Views for frontends, permissions and sounds are not in this release (see `CHECKLIST.md`). The frontends view will need the module `fs-module-packages`; the package of this program does not require it, so it has to be installed by hand.
 
 ## The old Rust program
 
@@ -44,7 +45,7 @@ Licence: MIT OR Apache-2.0.
 
 ## Auf Deutsch
 
-**Das Einstellungs-Programm: eine Seite, die die auf diesem Rechner angemeldeten Einstellungen zeigt und die mit einer Auswahlliste ändert.** Hier liegt kein Code, nur Daten. Die Einstellungen gehören dem module `fs-module-setting`, das Fenster öffnet `fs-starter` (ab 0.0.18). Stand: **noch nicht veröffentlicht.**
+**Das Einstellungs-Programm: eine Seite, die die auf diesem Rechner angemeldeten Einstellungen zeigt und die mit einer Auswahlliste ändert.** Hier liegt kein Code, nur Daten. Die Einstellungen gehören dem module `fs-module-setting`, das Fenster öffnet `fs-starter` (ab 0.10.0). Stand: **noch nicht veröffentlicht.**
 
 Grenzen der ersten Version: Ändern lassen sich nur Einstellungen mit Auswahlliste (freier Text, Zahlen, Ja/Nein und die Sprache noch nicht). Ein offenes Programm braucht für einen neuen Stil eventuell einen Neustart. Die Frontend-Wahl wird gespeichert, aber noch nicht gelesen. Ein eigener Wert eines Programms gilt vor dem globalen und ist hier noch nicht sichtbar. Eine Sperre der Verwaltung hält eine Änderung hier noch nicht auf. `fs-starter` erlaubt das Ändern nur diesem Programm, das module selbst nimmt aber bis zu einer späteren Version globale Änderungen von jeder Verbindung desselben Betriebssystem-Benutzers an; das ist keine Schutzmauer. Einstellungen von Programmen und modules haben noch ihren technischen Namen. Nur Linux-Pakete.
 

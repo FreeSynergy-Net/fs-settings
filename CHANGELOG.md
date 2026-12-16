@@ -6,11 +6,14 @@ Version = tag.
 
 ## 0.0.5
 
-Working version, only lightly tested, may change. Release signed with a purpose: the release workflow is pinned to `fs-tool-release` d2a5b2da, so `packages` 0.3.0 accepts the package. Pin only, no code change in this program. Checked: not run here beyond `fs-blueprint check`; the release itself is not yet run. Written with AI help (Claude Sonnet 5.5).
+Working version, only lightly tested, may change. Written with AI help (Claude Sonnet 5.5).
 
-Written with AI help (Claude Sonnet 5.5). Words only, no code. The page `forms/settings.toml` gets four more views next to the settings table: Frontends (packages module, install/update/remove), Permissions (permit profiles of the settings module, empty until served), Themes (scope `fs.look`) and Sounds (scope `fs.sound`), each a table with `value.set` / `value.reset`; a view menu (Alt+1 to Alt+5) and the side strip choose between them. The sample of the settings table is now the fixed source `settings.sample`. Texts in German and English.
-
-Honest limits: (1) the new `[[requires]]` of the contract `packages` (and `settings`) is read by the window host only; it does NOT reach the package `Requires:` or the metainfo (the built RPM still requires only `fs-module-settings` and `fs-starter`), and the module `packages` has no package yet. (2) The rule "a person only, never a bot" for install, update and remove is NOT checked in this program (a program has no code); it must be enforced in the door of the module `fs-module-packages`. (3) Themes and Sounds still show the settings sample until look and sound samples are wired.
+- New view **Themes** (the look settings, scope `fs.look`) next to the general settings table, with a view menu (Alt+1, Alt+2) and the side strip.
+- Four views were written (words only, no code): **Frontends**, **Permissions**, **Themes** and **Sounds**. Only Themes is in this release. Tried with the released `fs-starter` 0.10.0: Permissions and Sounds show an empty table head with no explanation (nothing serves their rows), and Frontends cannot list or install anything (the page does not declare the module `packages`; with it declared the table stays empty). They are left out and carded in `CHECKLIST.md`.
+- The package `fs-settings` does not require `fs-module-packages`. When the Frontends view returns, that module has to be installed by hand (with `fs-module-catalog`). The released module (`fs-module-packages` 0.2.0) marks install, update and remove as "a person only" and its door refuses a bot; it treats a connection of its own operating system user as a person.
+- Needs `fs-starter` 0.10.0 or newer (the package `Requires:` says so).
+- Release signed with a purpose: the release workflow is pinned to `fs-tool-release` d2a5b2da. The release itself is not yet run.
+- Known: the look settings `compact`, `font` and `zoom` still show their technical label.
 
 ## 0.0.4
 

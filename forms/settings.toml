@@ -15,10 +15,6 @@ style = "default"
 elem = "requires:1"
 contract = "settings@>=0.1.0, <0.2.0"
 
-[[requires]]
-elem = "requires:2"
-contract = "packages@>=0.1.0, <0.2.0"
-
 [[source]]
 elem = "source:1"
 n = 1
@@ -26,36 +22,13 @@ contract = "settings@>=0.1.0, <0.2.0"
 type = "Setting"
 scope = "all"
 
+# Themes: the look settings of the settings module (a dotted scope = that area of keys, CUT-settings-service-window).
 [[source]]
 elem = "source:2"
 n = 2
-contract = "packages@>=0.1.0, <0.2.0"
-type = "Package"
-scope = "all"
-
-# Themes and sounds: the look and sound settings of the settings module (a dotted scope = that area of keys, CUT-settings-service-window).
-[[source]]
-elem = "source:3"
-n = 3
 contract = "settings@>=0.1.0, <0.2.0"
 type = "Setting"
 scope = "fs.look"
-
-[[source]]
-elem = "source:4"
-n = 4
-contract = "settings@>=0.1.0, <0.2.0"
-type = "Setting"
-scope = "fs.sound"
-
-# Permissions: the permit profiles (what a run or stage may do) live in the profile store of the settings module (CUT-settings-new-shape 3.2),
-# shown read-only; scope "permit" is the proposed word, not served yet, so the page shows its empty text.
-[[source]]
-elem = "source:5"
-n = 5
-contract = "settings@>=0.1.0, <0.2.0"
-type = "Setting"
-scope = "permit"
 
 [[menu]]
 elem = "menu:0"
@@ -74,32 +47,11 @@ view = "settings"
 key = "alt+1"
 
 [[menu.entries]]
-elem = "menu:view.frontends"
-kind = "view"
-label = "settings-view-frontends"
-view = "frontends"
-key = "alt+2"
-
-[[menu.entries]]
-elem = "menu:view.permissions"
-kind = "view"
-label = "settings-view-permissions"
-view = "permissions"
-key = "alt+3"
-
-[[menu.entries]]
 elem = "menu:view.themes"
 kind = "view"
 label = "settings-view-themes"
 view = "themes"
-key = "alt+4"
-
-[[menu.entries]]
-elem = "menu:view.sounds"
-kind = "view"
-label = "settings-view-sounds"
-view = "sounds"
-key = "alt+5"
+key = "alt+2"
 
 [[menu]]
 elem = "menu:9"
@@ -125,46 +77,6 @@ title = "settings-empty-title"
 text = "settings-empty-text"
 
 [[page]]
-elem = "page:frontends"
-page = "frontends"
-frame = "workbench"
-navigation = "single"
-
-[[page.place]]
-elem = "block:frontends/main"
-at = "main"
-block = "table"
-source = 2
-title = "settings-frontends-title"
-
-[[page.place]]
-elem = "block:frontends/empty"
-at = "empty"
-block = "empty-state"
-title = "settings-frontends-empty-title"
-text = "settings-frontends-empty-text"
-
-[[page]]
-elem = "page:permissions"
-page = "permissions"
-frame = "workbench"
-navigation = "single"
-
-[[page.place]]
-elem = "block:permissions/main"
-at = "main"
-block = "table"
-source = 5
-title = "settings-permissions-title"
-
-[[page.place]]
-elem = "block:permissions/empty"
-at = "empty"
-block = "empty-state"
-title = "settings-permissions-empty-title"
-text = "settings-permissions-text"
-
-[[page]]
 elem = "page:themes"
 page = "themes"
 frame = "workbench"
@@ -174,7 +86,7 @@ navigation = "single"
 elem = "block:themes/main"
 at = "main"
 block = "table"
-source = 3
+source = 2
 title = "settings-themes-title"
 
 [[page.place]]
@@ -183,26 +95,6 @@ at = "empty"
 block = "empty-state"
 title = "settings-themes-empty-title"
 text = "settings-themes-empty-text"
-
-[[page]]
-elem = "page:sounds"
-page = "sounds"
-frame = "workbench"
-navigation = "single"
-
-[[page.place]]
-elem = "block:sounds/main"
-at = "main"
-block = "table"
-source = 4
-title = "settings-sounds-title"
-
-[[page.place]]
-elem = "block:sounds/empty"
-at = "empty"
-block = "empty-state"
-title = "settings-sounds-empty-title"
-text = "settings-sounds-empty-text"
 
 [[action]]
 elem = "action:set"
@@ -223,53 +115,15 @@ confirm = "confirm"
 elem = "action:themes-set"
 at = "block:themes/main"
 trigger = "activate"
-source = 3
+source = 2
 command = "value.set"
 
 [[action]]
 elem = "action:themes-reset"
 at = "block:themes/main"
 trigger = "menu"
-source = 3
+source = 2
 command = "value.reset"
-confirm = "confirm"
-
-[[action]]
-elem = "action:sounds-set"
-at = "block:sounds/main"
-trigger = "activate"
-source = 4
-command = "value.set"
-
-[[action]]
-elem = "action:sounds-reset"
-at = "block:sounds/main"
-trigger = "menu"
-source = 4
-command = "value.reset"
-confirm = "confirm"
-
-# Frontends are packages: the module packages offers install, update and remove (the intent is a person only, never a bot; this page does not enforce it: the door of the module packages must, see CHECKLIST.md).
-[[action]]
-elem = "action:frontends-install"
-at = "block:frontends/main"
-trigger = "menu"
-source = 2
-command = "package.install"
-
-[[action]]
-elem = "action:frontends-update"
-at = "block:frontends/main"
-trigger = "menu"
-source = 2
-command = "package.update"
-
-[[action]]
-elem = "action:frontends-uninstall"
-at = "block:frontends/main"
-trigger = "menu"
-source = 2
-command = "package.uninstall"
 confirm = "confirm"
 
 [[view]]
@@ -277,21 +131,8 @@ elem = "view:settings"
 view = "settings"
 
 [[view]]
-elem = "view:frontends"
-view = "frontends"
-
-[[view]]
-elem = "view:permissions"
-view = "permissions"
-
-[[view]]
 elem = "view:themes"
 view = "themes"
-
-[[view]]
-elem = "view:sounds"
-view = "sounds"
-
 
 [sample]
 seed = 13
@@ -303,33 +144,12 @@ form = "rows@^1.0.0"
 type = "Setting"
 fixed = "settings.sample"
 
-# The same ten rows stand in for themes and sounds until fixed sources `look.sample` and `sound.sample` exist (report SETTINGS-VIEWS.md).
-[[sample.set]]
-source = 3
-form = "rows@^1.0.0"
-type = "Setting"
-fixed = "settings.sample"
-
-[[sample.set]]
-source = 4
-form = "rows@^1.0.0"
-type = "Setting"
-fixed = "settings.sample"
-
-# Permissions: no rows yet (the module serves none), so the empty text shows.
-[[sample.set]]
-source = 5
-form = "rows@^1.0.0"
-type = "Setting"
-count = 0
-
-# No fixed source of packages exists yet: generated rows (needs `packages.sample`).
+# The same ten rows stand in for the themes view until a fixed source `look.sample` exists (report SETTINGS-VIEWS.md).
 [[sample.set]]
 source = 2
 form = "rows@^1.0.0"
-type = "Package"
-count = 6
-distinct = { columns = 3, state = 1 }
+type = "Setting"
+fixed = "settings.sample"
 
 [[message]]
 elem = "message:settings-title/de"
@@ -764,30 +584,6 @@ lang = "en"
 text = "General"
 
 [[message]]
-elem = "message:settings-view-frontends/de"
-key = "settings-view-frontends"
-lang = "de"
-text = "Frontends"
-
-[[message]]
-elem = "message:settings-view-frontends/en"
-key = "settings-view-frontends"
-lang = "en"
-text = "Frontends"
-
-[[message]]
-elem = "message:settings-view-permissions/de"
-key = "settings-view-permissions"
-lang = "de"
-text = "Berechtigungen"
-
-[[message]]
-elem = "message:settings-view-permissions/en"
-key = "settings-view-permissions"
-lang = "en"
-text = "Permissions"
-
-[[message]]
 elem = "message:settings-view-themes/de"
 key = "settings-view-themes"
 lang = "de"
@@ -798,78 +594,6 @@ elem = "message:settings-view-themes/en"
 key = "settings-view-themes"
 lang = "en"
 text = "Themes"
-
-[[message]]
-elem = "message:settings-view-sounds/de"
-key = "settings-view-sounds"
-lang = "de"
-text = "Töne"
-
-[[message]]
-elem = "message:settings-view-sounds/en"
-key = "settings-view-sounds"
-lang = "en"
-text = "Sounds"
-
-[[message]]
-elem = "message:settings-frontends-title/de"
-key = "settings-frontends-title"
-lang = "de"
-text = "Frontends"
-
-[[message]]
-elem = "message:settings-frontends-title/en"
-key = "settings-frontends-title"
-lang = "en"
-text = "Frontends"
-
-[[message]]
-elem = "message:settings-frontends-empty-title/de"
-key = "settings-frontends-empty-title"
-lang = "de"
-text = "Keine Frontends"
-
-[[message]]
-elem = "message:settings-frontends-empty-title/en"
-key = "settings-frontends-empty-title"
-lang = "en"
-text = "No frontends"
-
-[[message]]
-elem = "message:settings-frontends-empty-text/de"
-key = "settings-frontends-empty-text"
-lang = "de"
-text = "Das Modul Pakete meldet noch keine Frontends."
-
-[[message]]
-elem = "message:settings-frontends-empty-text/en"
-key = "settings-frontends-empty-text"
-lang = "en"
-text = "The packages module lists no frontends yet."
-
-[[message]]
-elem = "message:settings-permissions-title/de"
-key = "settings-permissions-title"
-lang = "de"
-text = "Berechtigungen"
-
-[[message]]
-elem = "message:settings-permissions-title/en"
-key = "settings-permissions-title"
-lang = "en"
-text = "Permissions"
-
-[[message]]
-elem = "message:settings-permissions-text/de"
-key = "settings-permissions-text"
-lang = "de"
-text = "Wer was sehen und ändern darf, kommt vom Modul Zugriff. Es ist noch nicht gebaut; hier steht dann seine Liste."
-
-[[message]]
-elem = "message:settings-permissions-text/en"
-key = "settings-permissions-text"
-lang = "en"
-text = "Who may see and change what comes from the access module. It is not built yet; its list will show here."
 
 [[message]]
 elem = "message:settings-themes-title/de"
@@ -906,51 +630,3 @@ elem = "message:settings-themes-empty-text/en"
 key = "settings-themes-empty-text"
 lang = "en"
 text = "No look settings have been declared yet."
-
-[[message]]
-elem = "message:settings-sounds-title/de"
-key = "settings-sounds-title"
-lang = "de"
-text = "Töne"
-
-[[message]]
-elem = "message:settings-sounds-title/en"
-key = "settings-sounds-title"
-lang = "en"
-text = "Sounds"
-
-[[message]]
-elem = "message:settings-sounds-empty-title/de"
-key = "settings-sounds-empty-title"
-lang = "de"
-text = "Keine Töne"
-
-[[message]]
-elem = "message:settings-sounds-empty-title/en"
-key = "settings-sounds-empty-title"
-lang = "en"
-text = "No sounds"
-
-[[message]]
-elem = "message:settings-sounds-empty-text/de"
-key = "settings-sounds-empty-text"
-lang = "de"
-text = "Es sind noch keine Ton-Einstellungen angemeldet."
-
-[[message]]
-elem = "message:settings-sounds-empty-text/en"
-key = "settings-sounds-empty-text"
-lang = "en"
-text = "No sound settings have been declared yet."
-
-[[message]]
-elem = "message:settings-permissions-empty-title/de"
-key = "settings-permissions-empty-title"
-lang = "de"
-text = "Noch keine Berechtigungen"
-
-[[message]]
-elem = "message:settings-permissions-empty-title/en"
-key = "settings-permissions-empty-title"
-lang = "en"
-text = "No permissions yet"
