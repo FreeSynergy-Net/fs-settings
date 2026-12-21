@@ -102,3 +102,11 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Settings test on Windows · own_user_id must give the same text as Caller::id, else nobody can write · proposed repo: fs-settings
 - [ ] 21.12. Settings: release workflow and scaffold file before the first tag · release.yml and scaffold.toml are missing, so the blueprint and release checks never run (see fs-release check workflow lines)
 - [ ] 21.12. Settings: rights path before V1 · Today every connection of the same OS user (including an AI agent under that user) counts as a person; "only human" works only in the library
+- [ ] 21.12. fs-settings 0.0.3 release · The version commit is CI green; tag only after starter 0.0.23 is tagged and published and after review. (started)
+- [ ] 21.12. Settings let the user change theme and frontend · The settings service must let the user change the theme and the frontend of each program (priority).
+- [ ] 21.12. Settings rpc needs its own version line · The tool tags one version for all packages; options: change the tool, or use an own repo.
+- [ ] 21.12. Settings write path delta conditions F1 and F4 · The fix from the write-delta review must build F1 and F4 before the views work rebases on it.
+- [ ] 21.12. Ship the settings description file · Nothing installed ships the settings description (forms/settings/S-F1-liste.toml); the settings package must install it (SM-6); programs with the old copy keep the general title.
+- [ ] 21.12. Step A4: settings fields-in-groups and detail page groups · The security module waits for the scaffold state and then a full test plus review; blocked: main CI red; a fix branch is green but the lock gate and interface sources wait for an interface tag with fields-in-groups; extra: a settings file in the catalog as an optional package file. (started)
+- [ ] 21.12. Value choices and multiple selection (P4) · Value kind Choices and multiple = true in fs-settings, themes as a stack.
+- [ ] 21.12. Settings forms range refused by the starter · The range `settings@>=0.1, <0.2` is refused by starter 0.0.18; it must be `>=0.1.0, <0.2.0`; the fix is built and CI green, review still open. (started)
