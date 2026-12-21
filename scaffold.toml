@@ -12,7 +12,7 @@ icon = "preferences-system"
 "fs:link" = "*=linked,process"
 starter_min = "0.10.0"
 summary = { en = "Settings of FreeSynergy", de = "Einstellungen von FreeSynergy" }
-description = { en = "See the settings declared on this computer and change those that have a list of choices, for example the style.", de = "Die auf diesem Rechner angemeldeten Einstellungen sehen und die mit einer Auswahlliste ändern, zum Beispiel den Stil." }
+description = { en = "See the settings that programs have declared on this computer, in one table with name, group, value and the reason a row cannot be changed. You can change a setting that has a list of choices, for example the style, and reset it to its default. Free text, numbers, yes or no and the language cannot be changed here yet. Not released yet; Linux only.", de = "Sieh in einer Tabelle die Einstellungen, die Programme auf diesem Rechner angemeldet haben, mit Name, Gruppe, Wert und dem Grund, warum eine Zeile nicht änderbar ist. Eine Einstellung mit Auswahlliste, zum Beispiel den Stil, kannst du ändern und auf den Standardwert zurücksetzen. Freitext, Zahlen, Ja/Nein und die Sprache lassen sich hier noch nicht ändern. Noch nicht veröffentlicht; nur für Linux." }
 
 [contract]
 version = "0.1"
