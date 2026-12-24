@@ -30,6 +30,15 @@ contract = "settings@>=0.1.0, <0.2.0"
 type = "Setting"
 scope = "fs.look"
 
+# Frontend: the choice of the frontend a program opens with (`fs.shell.frontend`), one row; the list of choices is the module's
+# (`setting-choices:{key}`, from the installed frontends).
+[[source]]
+elem = "source:3"
+n = 3
+contract = "settings@>=0.1.0, <0.2.0"
+type = "Setting"
+scope = "fs.shell.frontend"
+
 [[menu]]
 elem = "menu:0"
 kind = "standard-program"
@@ -52,6 +61,13 @@ kind = "view"
 label = "settings-view-themes"
 view = "themes"
 key = "alt+2"
+
+[[menu.entries]]
+elem = "menu:view.frontend"
+kind = "view"
+label = "settings-view-frontend"
+view = "frontend"
+key = "alt+3"
 
 [[menu]]
 elem = "menu:9"
@@ -96,6 +112,26 @@ block = "empty-state"
 title = "settings-themes-empty-title"
 text = "settings-themes-empty-text"
 
+[[page]]
+elem = "page:frontend"
+page = "frontend"
+frame = "workbench"
+navigation = "single"
+
+[[page.place]]
+elem = "block:frontend/main"
+at = "main"
+block = "table"
+source = 3
+title = "settings-frontend-title"
+
+[[page.place]]
+elem = "block:frontend/empty"
+at = "empty"
+block = "empty-state"
+title = "settings-frontend-empty-title"
+text = "settings-frontend-empty-text"
+
 [[action]]
 elem = "action:set"
 at = "block:settings/main"
@@ -130,9 +166,28 @@ confirm = "confirm"
 elem = "view:settings"
 view = "settings"
 
+[[action]]
+elem = "action:frontend-set"
+at = "block:frontend/main"
+trigger = "activate"
+source = 3
+command = "value.set"
+
+[[action]]
+elem = "action:frontend-reset"
+at = "block:frontend/main"
+trigger = "menu"
+source = 3
+command = "value.reset"
+confirm = "confirm"
+
 [[view]]
 elem = "view:themes"
 view = "themes"
+
+[[view]]
+elem = "view:frontend"
+view = "frontend"
 
 [sample]
 seed = 13
@@ -147,6 +202,12 @@ fixed = "settings.sample"
 # The same ten rows stand in for the themes view until a fixed source `look.sample` exists (report SETTINGS-VIEWS.md).
 [[sample.set]]
 source = 2
+form = "rows@^1.0.0"
+type = "Setting"
+fixed = "settings.sample"
+
+[[sample.set]]
+source = 3
 form = "rows@^1.0.0"
 type = "Setting"
 fixed = "settings.sample"
@@ -630,3 +691,51 @@ elem = "message:settings-themes-empty-text/en"
 key = "settings-themes-empty-text"
 lang = "en"
 text = "No look settings have been declared yet."
+
+[[message]]
+elem = "message:settings-view-frontend/de"
+key = "settings-view-frontend"
+lang = "de"
+text = "Frontend"
+
+[[message]]
+elem = "message:settings-view-frontend/en"
+key = "settings-view-frontend"
+lang = "en"
+text = "Frontend"
+
+[[message]]
+elem = "message:settings-frontend-title/de"
+key = "settings-frontend-title"
+lang = "de"
+text = "Frontend eines Programms"
+
+[[message]]
+elem = "message:settings-frontend-title/en"
+key = "settings-frontend-title"
+lang = "en"
+text = "Frontend of a program"
+
+[[message]]
+elem = "message:settings-frontend-empty-title/de"
+key = "settings-frontend-empty-title"
+lang = "de"
+text = "Keine Frontend-Auswahl"
+
+[[message]]
+elem = "message:settings-frontend-empty-title/en"
+key = "settings-frontend-empty-title"
+lang = "en"
+text = "No frontend choice"
+
+[[message]]
+elem = "message:settings-frontend-empty-text/de"
+key = "settings-frontend-empty-text"
+lang = "de"
+text = "Kein Programm hat eine Auswahl des Frontends angemeldet."
+
+[[message]]
+elem = "message:settings-frontend-empty-text/en"
+key = "settings-frontend-empty-text"
+lang = "en"
+text = "No program has declared a choice of its frontend."
