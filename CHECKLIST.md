@@ -102,3 +102,4 @@ These are the open items for this repo, moved here from the program checklist.
 - [ ] 21.12. Settings test on Windows · own_user_id must give the same text as Caller::id, else nobody can write · proposed repo: fs-settings
 - [ ] 21.12. Settings: release workflow and scaffold file before the first tag · release.yml and scaffold.toml are missing, so the blueprint and release checks never run (see fs-release check workflow lines)
 - [ ] 21.12. Settings: rights path before V1 · Today every connection of the same OS user (including an AI agent under that user) counts as a person; "only human" works only in the library
+- [ ] 28.12. L6 (cut ideas/CUT-languages-module-c8-2026-12-28.md): the program `fs-language` is a description only (form with the ordered language list and the time zone, texts, icon names); it needs the module `languages` and the pickers (L4); no code in any program repo.
