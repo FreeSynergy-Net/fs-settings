@@ -26,10 +26,10 @@ release = "d2a5b2da4ef1407f50a69c8b9d01cd9822c24640"
 [[module]]
 name = "settings"
 kind = "standard"
-version = "0.8.1"
+version = "0.14.0"
 
 [[type]]
-name = "Setting"
+name = "GridLayout"
 module = "settings"
 
 [[frontend]]
