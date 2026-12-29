@@ -1,0 +1,3 @@
+# The settings catalog of this program: empty on purpose. The settings now live as records of the module settings (kind grid-layout); the program declares no setting of its own.
+version = "0.1"
+setting = []
