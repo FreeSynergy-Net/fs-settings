@@ -2,7 +2,7 @@
 
 **The settings program: one page that shows the settings declared on this computer and changes the ones that have a list of choices.**
 
-This repository holds no code, only data: the blueprint (`scaffold.toml`), the page (`forms/settings.toml`) and its texts (German and English). The settings themselves, their rules and the database belong to the module [`fs-module-setting`](https://github.com/FreeSynergy-Net/fs-module-setting) (package `fs-module-settings`); the window is opened by `fs-starter` (0.10.0 or newer).
+This repository holds no code, only data: the blueprint (`scaffold.toml`), the page (`forms/settings.toml`) and its texts (German and English). The settings themselves, their rules and the database belong to the module [`fs-module-settings`](https://github.com/FreeSynergy-Net/fs-module-settings) (package `fs-module-settings`); the window is opened by `fs-starter` (0.10.0 or newer).
 
 Status: **not released yet.**
 
@@ -24,7 +24,7 @@ A table of settings: name, group, key, value and, where a row cannot be changed,
 
 ## The old Rust program
 
-Until December 2026 this repository was a Rust program (service and command line). It was never released. Its last state is kept unchanged on the branch [`archive/legacy-rust-2026-12`](https://github.com/FreeSynergy-Net/fs-settings/tree/archive/legacy-rust-2026-12) (commit `871c4d21`); it is replaced by `fs-module-setting`. Old descriptions and test notes are in `docs/legacy/`.
+Until December 2026 this repository was a Rust program (service and command line). It was never released. Its last state is kept unchanged on the branch [`archive/legacy-rust-2026-12`](https://github.com/FreeSynergy-Net/fs-settings/tree/archive/legacy-rust-2026-12) (commit `871c4d21`); it is replaced by `fs-module-settings`. Old descriptions and test notes are in `docs/legacy/`.
 
 What the old program could and neither the module nor this page can yet:
 
@@ -45,10 +45,10 @@ Licence: MIT OR Apache-2.0.
 
 ## Auf Deutsch
 
-**Das Einstellungs-Programm: eine Seite, die die auf diesem Rechner angemeldeten Einstellungen zeigt und die mit einer Auswahlliste ändert.** Hier liegt kein Code, nur Daten. Die Einstellungen gehören dem module `fs-module-setting`, das Fenster öffnet `fs-starter` (ab 0.10.0). Stand: **noch nicht veröffentlicht.**
+**Das Einstellungs-Programm: eine Seite, die die auf diesem Rechner angemeldeten Einstellungen zeigt und die mit einer Auswahlliste ändert.** Hier liegt kein Code, nur Daten. Die Einstellungen gehören dem module `fs-module-settings`, das Fenster öffnet `fs-starter` (ab 0.10.0). Stand: **noch nicht veröffentlicht.**
 
 Grenzen der ersten Version: Ändern lassen sich nur Einstellungen mit Auswahlliste (freier Text, Zahlen, Ja/Nein und die Sprache noch nicht). Ein offenes Programm braucht für einen neuen Stil eventuell einen Neustart. Die Frontend-Wahl wird gespeichert, aber noch nicht gelesen. Ein eigener Wert eines Programms gilt vor dem globalen und ist hier noch nicht sichtbar. Eine Sperre der Verwaltung hält eine Änderung hier noch nicht auf. `fs-starter` erlaubt das Ändern nur diesem Programm, das module selbst nimmt aber bis zu einer späteren Version globale Änderungen von jeder Verbindung desselben Betriebssystem-Benutzers an; das ist keine Schutzmauer. Einstellungen von Programmen und modules haben noch ihren technischen Namen. Nur Linux-Pakete.
 
-Das alte Rust-Programm (nie veröffentlicht) liegt unverändert auf dem Branch `archive/legacy-rust-2026-12` und ist durch `fs-module-setting` ersetzt. Noch nirgends wieder da: die Verwaltungs-Wörter `instance ...`, Export und Import als TOML/JSON, das Wort `repair` und die einmalige Übernahme alter Dateien.
+Das alte Rust-Programm (nie veröffentlicht) liegt unverändert auf dem Branch `archive/legacy-rust-2026-12` und ist durch `fs-module-settings` ersetzt. Noch nirgends wieder da: die Verwaltungs-Wörter `instance ...`, Export und Import als TOML/JSON, das Wort `repair` und die einmalige Übernahme alter Dateien.
 
 Mit Hilfe von Claude (KI, Anthropic) geschrieben.

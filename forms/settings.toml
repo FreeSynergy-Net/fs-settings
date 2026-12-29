@@ -1,5 +1,5 @@
 # forms description of the frontend "settings": the grid layouts a person gave (kind `grid-layout` of the module settings) as a table and ONE layout in a detail page.
-# Description only, no code, over the sheet of fs-module-setting 0.14.0 (commands.toml). The reset is the module's word `delete`; its ask is the sheet's `settings.ask.reset-grid-layout`, shown by the compositor prompt, never a dialog of this page.
+# Description only, no code, over the sheet of fs-module-settings 0.14.0 (commands.toml). The reset is the module's word `delete`; its ask is the sheet's `settings.ask.reset-grid-layout`, shown by the compositor prompt, never a dialog of this page.
 # Shape: the only page shape in use today (as fs-tasks T1); it moves to the new page line when the forms owner publishes it. Written 29.12.2026 (AI help: Claude Sonnet 5.5).
 schema = 4
 kind = "frontend"

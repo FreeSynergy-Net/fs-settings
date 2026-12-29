@@ -19,7 +19,7 @@ Working version, only lightly tested, may change. Written with AI help (Claude S
 
 ## 0.0.4
 
-Written with AI help (Claude Sonnet 5.5). Needs `fs-module-settings` 0.8.1 or newer (the package `Requires:` says so; before: 0.8.0). 0.8.1 names the layer in its rows form, so the column "State" is filled instead of empty. Tag only after `fs-module-setting` 0.8.1 is released.
+Written with AI help (Claude Sonnet 5.5). Needs `fs-module-settings` 0.8.1 or newer (the package `Requires:` says so; before: 0.8.0). 0.8.1 names the layer in its rows form, so the column "State" is filled instead of empty. Tag only after `fs-module-settings` 0.8.1 is released.
 
 ## 0.0.3
 
@@ -47,7 +47,7 @@ Limits, as they are:
 - The module's door accepts global changes from any connection of the same operating system user until a later release.
 - Settings of programs and modules appear with their technical label.
 
-The Rust code of the earlier, never released program is gone from `main`; it is kept on the branch `archive/legacy-rust-2026-12` (commit `871c4d21`) and replaced by `fs-module-setting`.
+The Rust code of the earlier, never released program is gone from `main`; it is kept on the branch `archive/legacy-rust-2026-12` (commit `871c4d21`) and replaced by `fs-module-settings`.
 
 Auf Deutsch (mit KI-Hilfe geschrieben, Claude Sonnet 5.5): erste Version des Einstellungs-Programms als reines Datenpaket. Eine Seite zeigt die angemeldeten Einstellungen; die mit Auswahlliste (zum Beispiel der Stil) lassen sich für alle Programme ändern und zurücksetzen. Grenzen: Freier Text, Zahlen, Ja/Nein und die Sprache sind noch nicht änderbar; ein neuer Stil braucht eventuell einen Neustart; die Frontend-Wahl wird noch nicht gelesen; ein eigener Wert eines Programms gilt vor dem globalen und ist hier nicht sichtbar; eine Sperre der Verwaltung hält eine Änderung noch nicht auf; das module nimmt bis zu einer späteren Version globale Änderungen von jeder Verbindung desselben Betriebssystem-Benutzers an; Einstellungen von Programmen und modules haben noch ihren technischen Namen. Der Rust-Code des früheren, nie veröffentlichten Programms liegt auf dem Branch `archive/legacy-rust-2026-12`.
 

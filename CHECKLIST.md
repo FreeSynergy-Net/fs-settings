@@ -2,7 +2,7 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
-## NEW SHAPE (29.12., user: fs-settings is a main program like the others; description only, over fs-module-setting 0.14.0)
+## NEW SHAPE (29.12., user: fs-settings is a main program like the others; description only, over fs-module-settings 0.14.0)
 
 The module `settings` is a sheet module now (kind `grid-layout`; the old kernel-shape service and its two commands `value.set` / `value.reset` are retired in 0.14.0). This program is descriptions only (forms, manifest, texts, icon names, sample data, packaging), no Rust.
 
@@ -82,7 +82,7 @@ The module `settings` is a sheet module now (kind `grid-layout`; the old kernel-
 - [ ] 21.12. Settings release 6 leak in closed panels · a leak in closed panels was fixed by the component patch; delta review gave YES with five conditions F1 to F5 (started)
 - [ ] 21.12. Settings release held · the settings program is held from release until the open items M1 to M3 are closed; a words-only branch waits for review
 - [ ] 21.12. Settings release R1 open proof: run the settings module service with its log, start settings with the scaffold catalog
-- [ ] 21.12. Settings rpc crate move to fs-module-setting · fs-crates PR moves fs-settings-rpc out of rpc row to new row fs-module-setting; only after rpc 0.6.2 index; release 4 and 5 are one release with one allow line
+- [ ] 21.12. Settings rpc crate move to fs-module-settings · fs-crates PR moves fs-settings-rpc out of rpc row to new row fs-module-settings; only after rpc 0.6.2 index; release 4 and 5 are one release with one allow line
 - [ ] 21.12. Settings service profile and catalog data · the settings service loads the scaffold catalog (cli_db.rs:144, serve.rs:118-134); decision on the look group pending (decision needed)
 - [ ] 21.12. Settings service serves all owners · The settings service must serve all owners including the owner-filtered fs.* entries and pack forms.json; priority request
 - [ ] 21.12. Settings stored in the database behind a storage interface · Settings are no longer kept in settings.toml or instance.toml; the storage provider is fs-objects (ADR 0100)

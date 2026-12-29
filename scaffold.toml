@@ -1,4 +1,4 @@
-# Blueprint of fs-settings (schema 2): a data-only package. The module settings (repo fs-module-setting) owns every setting, its
+# Blueprint of fs-settings (schema 2): a data-only package. The module settings (repo fs-module-settings) owns every setting, its
 # rules and its two commands; the page is a forms description in forms/. 09.12.2026, written with AI help (Claude Sonnet 5.5).
 schema = 2
 
