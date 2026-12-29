@@ -2,6 +2,18 @@
 
 These are the open items for this repo, moved here from the program checklist.
 
+## NEW SHAPE (29.12., user: fs-settings is a main program like the others; description only, over fs-module-setting 0.14.0)
+
+The module `settings` is a sheet module now (kind `grid-layout`; the old kernel-shape service and its two commands `value.set` / `value.reset` are retired in 0.14.0). This program is descriptions only (forms, manifest, texts, icon names, sample data, packaging), no Rust.
+
+1. [ ] 29.12. Plan A (first real value): the page lists the records of the kind `grid-layout` of the person (columns program, frontend, grid, and the layout summarised as "N hidden, M widened"), a detail page per record (the text form of the layout as a list of columns), edit through the module's own word, reset = the word `delete` of the record (the sheet's ask text `settings.ask.reset-grid-layout`). Forms: the `grid` block (list view; sortable head), `detail-page`, `form-field` (a choice per column: shown/hidden, a width), `select` (filter by program). Agree the forms with C14/C15 before they are written (one question to each is open).
+2. [ ] 29.12. Plan B (typed values per person / device / instance): the module has ONE kind today. Each next kind of settings comes as a kind of the sheet first (the person's own settings live in the me object of the person module; program keys are declared by their owners; device and instance values need a scope field decided by the object-model advisor); this program gets a list/edit/reset page per kind only when the kind exists, never before ("no form against a module that has none").
+3. [ ] 29.12. The old page `forms/settings.toml` (741 lines, schema 4, type `Setting` of the retired contract), `docs/legacy/` (the old commands.json and forms.json) and the cards below that concern the old value/layer/owner-kind model (the old rows, `value.set`, layers, owner kinds as data, choice lists from folders, program rules) retire in the head that replaces the page; the history keeps them.
+4. [ ] 29.12. `scaffold.toml`: `[[module]] settings` at the version that carries the sheet (0.14.0 after its tag), `[[type]] GridLayout`, one `[[frontend]]` for the new page; `[contract]` unchanged until the tool owner says what a program that only uses a module needs.
+5. [ ] 29.12. Sample data (data only): three records of `grid-layout` (two programs, one with a hidden and a widened column) so the page shows rows without the module.
+6. [ ] 29.12. Texts en + de for the page (title, empty reason "no layout set: the program's own is used", reset question), icon names only.
+7. [ ] 29.12. Order: the module tag (0.14.0) and its landing first; then the forms head; the compositor applies the layout (C11) in parallel.
+
 - [ ] Generated files windows.yml and packaging/layout/fs-settings-layout.toml are missing; the blueprint check warns.
 - [ ] Requires fs-module-settings 0.7.1 or later, so module and program install in step; prevents an empty settings page.
 - [ ] Settings page limits: week start read by no program, reset confirm wording, narrow columns wrap, no owner column.
