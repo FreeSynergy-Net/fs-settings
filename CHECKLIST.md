@@ -13,7 +13,8 @@ The module `settings` is a sheet module now (kind `grid-layout`; the old kernel-
 5. [ ] 29.12. Sample data (data only): three records of `grid-layout` (two programs, one with a hidden and a widened column) so the page shows rows without the module.
 6. [ ] 29.12. Texts en + de for the page (title, empty reason "no layout set: the program's own is used", reset question), icon names only.
 7. [ ] 29.12. C14's answer (blocks, no form shape): the list is the block `grid` (press selects the record), the detail is `detail-page` (title, sections with fields, `editing` flag switches read/edit), each editable value is a `form-field` (choice per column = choices with ticks, shown/hidden = a flag choice, width = a number field); reset with an ask needs the confirm/ask path that is not built yet (ask C13 for forms and C11 for the shape); master-detail beyond `selected`+`selection-from` waits for C11's key name.
-8. [ ] 29.12. Order: the module tag (0.14.0) and its landing first; then the forms head; the compositor applies the layout (C11) in parallel.
+8. [ ] 29.12. A2's ruling: the page is a description of the NEW fsp line with those blocks; the old schema-4 `kind = "frontend"` import form is legacy and is neither extended nor copied (it retires with the conversion). The reset ask is the sheet's `ask = "settings.ask.reset-grid-layout"` of the human_only delete word, shown by the compositor prompt (never a dialog made by the page); the "N hidden, M widened" summary is a text run with a text object key.
+9. [ ] 29.12. Order: the module tag (0.14.0) and its landing first; then the forms head; the compositor applies the layout (C11) in parallel.
 
 - [ ] Generated files windows.yml and packaging/layout/fs-settings-layout.toml are missing; the blueprint check warns.
 - [ ] Requires fs-module-settings 0.7.1 or later, so module and program install in step; prevents an empty settings page.
