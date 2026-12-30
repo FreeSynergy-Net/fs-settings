@@ -1,4 +1,4 @@
-# forms description of the frontend "settings": the grid layouts a person gave (kind `grid-layout` of the module settings) as a table and ONE layout in a detail page.
+# forms description of the frontend "settings": the grid layouts a person gave (kind `grid-layout-setting` of the module settings) as a table and ONE layout in a detail page.
 # Description only, no code, over the sheet of fs-module-settings 0.14.0 (commands.toml). The reset is the module's word `delete`; its ask is the sheet's `settings.ask.reset-grid-layout`, shown by the compositor prompt, never a dialog of this page.
 # Shape: the only page shape in use today (as fs-tasks T1); it moves to the new page line when the forms owner publishes it. Written 29.12.2026 (AI help: Claude Sonnet 5.5).
 schema = 4
@@ -18,7 +18,7 @@ contract = "settings@>=0.1.0, <0.2.0"
 elem = "source:1"
 n = 1
 contract = "settings@>=0.1.0, <0.2.0"
-type = "GridLayout"
+type = "GridLayoutSetting"
 scope = "rows"
 
 # Source 2: one layout, chosen by the selected row of source 1.
@@ -26,7 +26,7 @@ scope = "rows"
 elem = "source:2"
 n = 2
 contract = "settings@>=0.1.0, <0.2.0"
-type = "GridLayout"
+type = "GridLayoutSetting"
 scope = "single-record"
 
 [[menu]]

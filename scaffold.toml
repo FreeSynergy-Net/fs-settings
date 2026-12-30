@@ -29,7 +29,7 @@ kind = "standard"
 version = "0.14.0"
 
 [[type]]
-name = "GridLayout"
+name = "GridLayoutSetting"
 module = "settings"
 
 [[frontend]]
