@@ -3,11 +3,9 @@
 # Whose settings are shown and whether they may be changed is decided by the host (fs-starter), never by this file.
 # Same page as `forms/settings/S-F1-liste.toml` of fs-forms v0.5.0 (a fill cannot add row actions yet; card in README), plus the
 # names of the framework's settings. Data only. 09.12.2026, written with AI help (Claude Sonnet 5.5).
-schema = 4
-kind = "frontend"
-id = "settings"
+format = "fsf/1"
+name = "settings"
 extends = "net.freesynergy.Settings"
-exec = "fs-forms-run"
 title = "settings-title"
 style = "default"
 
