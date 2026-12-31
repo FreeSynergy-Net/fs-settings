@@ -2,7 +2,7 @@
 
 **The settings program: one page that shows the settings declared on this computer and changes the ones that have a list of choices.**
 
-This repository holds no code, only data: the blueprint (`scaffold.toml`), the page (`forms/settings.toml`) and its texts (German and English). The settings themselves, their rules and the database belong to the module [`fs-module-setting`](https://github.com/FreeSynergy-Net/fs-module-setting) (package `fs-module-settings`); the window is opened by `fs-starter` (0.10.0 or newer).
+This repository holds no code, only data: the program file (`program.toml`), the page (`forms/settings.toml`) and its texts (German and English). The settings themselves, their rules and the database belong to the module [`fs-module-setting`](https://github.com/FreeSynergy-Net/fs-module-setting) (package `fs-module-settings`); the window is opened by `fs-starter` (0.10.0 or newer).
 
 Status: **not released yet.**
 

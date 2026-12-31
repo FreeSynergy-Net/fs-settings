@@ -4,6 +4,8 @@ Version = tag.
 
 ## Unreleased
 
+- fsf/1 conversion (written with AI help, Claude Sonnet 5.5): the program is read from the hand-written `program.toml` (fsp/1); `scaffold.toml`, `packaging/layout` and the generated workflows are gone; `check.yml` runs the docs-only gates; the frontend file carries the fsf/1 header.
+
 - New view **Frontend** (alt+3): the choice of the frontend a program opens with (`fs.shell.frontend`), a table of one row with `value.set` (a closed choice from the module's list of installed frontends) and `value.reset`; next to the Themes view (`fs.look`, look style and scheme) it is the smallest way to switch the look and the frontend. Words in German and English. Data only, written with AI help (Claude Sonnet 5.5). Checked with `fs-starter --check-system --description forms/settings.toml`: three sources checked, program checked.
 
 ## 0.0.5

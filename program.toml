@@ -1,0 +1,21 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-settings (format fsp/1, read by fs-format-fsp `parse_program`): the program, the module it needs and its frontend.
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator.
+# Module need: the released module settings 0.8.1 (the range follows the 0.x rule: no minor jump).
+
+[program]
+name = "settings"
+version = "0.1.0"
+title = "settings-title"
+icon = "settings"
+
+[[module]]
+name = "settings"
+requires = ">=0.8.1, <0.9.0"
+
+[[frontend]]
+name = "settings"
+description = "forms/settings.toml"
+start = true
