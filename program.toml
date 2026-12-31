@@ -3,7 +3,7 @@ role = "program"
 
 # The program file of fs-settings (format fsp/1, read by fs-format-fsp `parse_program`): the program, the module it needs and its frontend.
 # Hand-written; it is the one file the installed program is read from: no layout file, no generator.
-# Module need: the released module settings 0.8.1 (the range follows the 0.x rule: no minor jump).
+# Module need: the released module settings 0.13.0 (the range follows the 0.x rule: no minor jump; fs-tasks asks the same range, so both programs run on one machine). Surveyed against 0.13.0: contract settings 0.1.0, words value.set and value.reset, form fields-in-groups 1.0.0 are those the page reads.
 
 [program]
 name = "settings"
@@ -13,7 +13,7 @@ icon = "settings"
 
 [[module]]
 name = "settings"
-requires = ">=0.8.1, <0.9.0"
+requires = ">=0.13.0, <0.14.0"
 
 [[frontend]]
 name = "settings"
